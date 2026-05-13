@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>PxT Sales Playbook</title>
+<style>
+  :root {
+    --ttg-red: #FF3D2E;
+    --ttg-red-soft: #FFE8E5;
+    --ttg-red-dark: #C42A1E;
+    --ink: #1A1A1A;
+    --ink-soft: #4A4A4A;
+    --ink-muted: #7A7A7A;
+    --cream: #FFF8F4;
+    --cream-warm: #FFF1E8;
+    --line: #EDE5DE;
+    --page: #FDFBF8;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background: var(--page);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 64px 56px 96px;
+  }
+
+  /* Header */
+  .masthead {
+    border-top: 6px solid var(--ttg-red);
+    padding-top: 32px;
+    margin-bottom: 56px;
+  }
+  .eyebrow {
+    color: var(--ttg-red);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  h1 {
+    font-size: 44px;
+    line-height: 1.1;
+    margin: 0 0 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .meta {
+    color: var(--ink-muted);
+    font-size: 14px;
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .meta strong { color: var(--ink-soft); font-weight: 600; }
+
+  /* Section headings */
+  h2 {
+    font-size: 28px;
+    margin: 64px 0 8px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  h2 .num {
+    color: var(--ttg-red);
+    margin-right: 12px;
+    font-weight: 700;
+  }
+  h2 + .lead {
+    color: var(--ink-soft);
+    font-size: 17px;
+    margin: 0 0 32px;
+    max-width: 700px;
+  }
+
+  h3 {
+    font-size: 18px;
+    margin: 0 0 16px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  p { margin: 0 0 16px; }
+
+  /* Table of contents */
+  .toc {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 24px 28px;
+    margin-bottom: 48px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+  }
+  .toc-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--ttg-red);
+    margin-bottom: 12px;
+  }
+  .toc-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .toc-list li { padding: 0; }
+  .toc-list li + li { border-top: 1px dashed var(--line); }
+  .toc-list a {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    padding: 10px 4px;
+    text-decoration: none;
+    color: var(--ink);
+    font-size: 15px;
+    transition: color 0.15s ease, padding-left 0.15s ease;
+  }
+  .toc-list a:hover {
+    color: var(--ttg-red);
+    padding-left: 8px;
+  }
+  .toc-num {
+    color: var(--ttg-red);
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 1px;
+    min-width: 26px;
+    display: inline-block;
+  }
+  html { scroll-behavior: smooth; }
+  h2 { scroll-margin-top: 24px; }
+  .about, .future { scroll-margin-top: 24px; }
+
+  /* About this playbook */
+  .about {
+    background: var(--cream);
+    border-radius: 14px;
+    padding: 28px 32px;
+    margin-bottom: 48px;
+    border: 1px solid var(--line);
+  }
+  .about h3 {
+    margin-top: 0;
+    color: var(--ttg-red);
+  }
+  .about p:last-child { margin-bottom: 0; }
+
+  /* Board link button */
+  .board-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--ttg-red);
+    color: white;
+    text-decoration: none;
+    padding: 11px 20px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 6px;
+    transition: background 0.15s ease;
+  }
+  .board-link:hover { background: var(--ttg-red-dark); }
+  .board-link .arrow { font-size: 16px; line-height: 1; }
+  .board-caption {
+    font-size: 13px;
+    color: var(--ink-muted);
+    margin-top: 10px;
+    font-style: italic;
+  }
+
+  /* Lifecycle band */
+  .lifecycle {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin: 24px 0 8px;
+  }
+  .lifecycle-card {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px 22px;
+    position: relative;
+  }
+  .lifecycle-card .label {
+    color: var(--ttg-red);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 8px;
+  }
+  .lifecycle-card .name {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .lifecycle-card .desc {
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+  .lifecycle-note {
+    font-size: 13px;
+    color: var(--ink-muted);
+    font-style: italic;
+    margin-top: 14px;
+  }
+
+  /* Phase divider */
+  .phase {
+    margin: 56px 0 24px;
+    padding: 14px 20px;
+    background: var(--ttg-red);
+    color: white;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .phase.closed { background: var(--ink); }
+  .phase .sub {
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: 0.3px;
+    font-size: 13px;
+    opacity: 0.9;
+    margin-left: 14px;
+  }
+
+  /* Stage cards */
+  .stage {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 28px 32px;
+    margin-bottom: 18px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+  }
+  .stage-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .stage-name {
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+  .stage-driver {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ttg-red);
+    background: var(--ttg-red-soft);
+    padding: 5px 11px;
+    border-radius: 999px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .stage-row {
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    gap: 18px;
+    padding: 10px 0;
+    font-size: 15px;
+  }
+  .stage-row + .stage-row { border-top: 1px dashed var(--line); }
+  .stage-label {
+    color: var(--ink-muted);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding-top: 2px;
+  }
+  .stage-value { color: var(--ink); }
+  .stage-value strong { color: var(--ttg-red-dark); font-weight: 600; }
+
+  /* Callout */
+  .callout {
+    background: var(--cream-warm);
+    border-left: 4px solid var(--ttg-red);
+    border-radius: 8px;
+    padding: 18px 22px;
+    margin: 24px 0;
+    font-size: 15px;
+    color: var(--ink-soft);
+  }
+  .callout strong { color: var(--ink); }
+  .callout .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ttg-red);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  /* Triggers list inside Go/No-Go */
+  .triggers {
+    background: var(--cream);
+    border-radius: 10px;
+    padding: 14px 18px 14px 36px;
+    margin: 6px 0 0;
+  }
+  .triggers li { margin-bottom: 6px; font-size: 14px; }
+  .triggers li:last-child { margin-bottom: 0; }
+
+  /* Quick reference table */
+  .quickref {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin: 24px 0;
+    font-size: 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .quickref th {
+    background: var(--cream);
+    text-align: left;
+    padding: 14px 18px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    border-bottom: 1px solid var(--line);
+  }
+  .quickref td {
+    padding: 14px 18px;
+    border-top: 1px solid var(--line);
+    vertical-align: top;
+  }
+  .quickref tr:first-child td { border-top: none; }
+  .quickref td:first-child {
+    font-weight: 600;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  /* Board field groups */
+  .field-group {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 28px 32px;
+    margin-bottom: 18px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+  }
+  .field-group-head {
+    margin-bottom: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .field-group-eyebrow {
+    color: var(--ttg-red);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .field-group-name {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0;
+    letter-spacing: -0.01em;
+    text-transform: none;
+    color: var(--ink);
+  }
+  .field-row {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 18px;
+    padding: 14px 0;
+    font-size: 15px;
+  }
+  .field-row + .field-row { border-top: 1px dashed var(--line); }
+  .field-name {
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .field-def { color: var(--ink-soft); }
+  .field-def strong { color: var(--ink); font-weight: 600; }
+  .field-values {
+    margin: 12px 0 0;
+    padding: 14px 18px;
+    background: var(--cream);
+    border-radius: 8px;
+    font-size: 14px;
+  }
+  .field-values dt {
+    font-weight: 600;
+    color: var(--ttg-red-dark);
+    margin-top: 10px;
+  }
+  .field-values dt:first-child { margin-top: 0; }
+  .field-values dd {
+    margin: 2px 0 0;
+    color: var(--ink-soft);
+  }
+
+  /* Future sections */
+  .future {
+    margin-top: 72px;
+    padding: 28px 32px;
+    background: var(--cream);
+    border-radius: 14px;
+    border: 1px dashed var(--line);
+  }
+  .future h3 { margin-top: 0; color: var(--ttg-red); }
+  .future p {
+    color: var(--ink-soft);
+    font-size: 14px;
+    margin: 0 0 14px;
+  }
+  .future ul {
+    margin: 0;
+    padding-left: 20px;
+    color: var(--ink-soft);
+    font-size: 14px;
+  }
+  .future li { margin-bottom: 6px; }
+
+  /* TBD pill */
+  .tbd {
+    display: inline-block;
+    background: var(--ttg-red);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    letter-spacing: 1px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+
+  @media (max-width: 720px) {
+    .page { padding: 32px 22px; }
+    h1 { font-size: 32px; }
+    .lifecycle { grid-template-columns: 1fr; }
+    .stage-row { grid-template-columns: 1fr; gap: 4px; }
+    .stage-head { flex-direction: column; align-items: flex-start; gap: 8px; }
+    .field-row { grid-template-columns: 1fr; gap: 4px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ============ MASTHEAD ============ -->
+  <header class="masthead">
+    <div class="eyebrow">TodayTix Group · PxT</div>
+    <h1>PxT Sales Playbook</h1>
+    <div class="meta">
+      <span><strong>Audience:</strong> Sales, Ops, Product, new hires</span>
+      <span><strong>Status:</strong> Living document</span>
+      <span><strong>Last updated:</strong> May 13, 2026</span>
+    </div>
+  </header>
+
+  <!-- ============ TABLE OF CONTENTS ============ -->
+  <nav class="toc" aria-label="Table of contents">
+    <div class="toc-title">Contents</div>
+    <ul class="toc-list">
+      <li><a href="#about"><span class="toc-num">—</span> About this playbook</a></li>
+      <li><a href="#section-01"><span class="toc-num">01</span> The PxT Lifecycle</a></li>
+      <li><a href="#section-02"><span class="toc-num">02</span> Sales Pipeline — Stages</a></li>
+      <li><a href="#section-03"><span class="toc-num">03</span> Quick reference: stage exit criteria</a></li>
+      <li><a href="#section-04"><span class="toc-num">04</span> Monday Board — Field reference</a></li>
+      <li><a href="#section-05"><span class="toc-num">05</span> PxT Meeting Intelligence app</a></li>
+      <li><a href="#section-06"><span class="toc-num">06</span> PxT Daily Digest</a></li>
+      <li><a href="#section-07"><span class="toc-num">07</span> Ideal Customer Profile</a></li>
+    </ul>
+  </nav>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="about" id="about">
+    <h3>About this playbook</h3>
+    <p>This is the living workflow for PxT sales, end-to-end — a single source of truth for how we move prospects from first identification through close and beyond. It covers stages, qualification, call playbooks, handoffs, tooling, and everything else the team needs to run the motion consistently.</p>
+    <p>The doc grows over time. New sections get layered in as the motion matures; older sections get sharpened as we learn what works. If something feels missing, it probably is — flag it.</p>
+    <a class="board-link" href="https://todaytix.monday.com/boards/18408618273" target="_blank" rel="noopener">
+      <span class="arrow">→</span> Live pipeline board on monday.com
+    </a>
+    <p class="board-caption">This doc is the rulebook. The board is where the game gets played — every active opp lives there.</p>
+  </section>
+
+  <!-- ============ SECTION 1: LIFECYCLE ============ -->
+  <h2 id="section-01"><span class="num">01</span>The PxT Lifecycle</h2>
+  <p class="lead">Three milestones span the whole business. Teams overlap at each boundary.</p>
+
+  <div class="lifecycle">
+    <div class="lifecycle-card">
+      <div class="label">MILESTONE 1</div>
+      <div class="name">Discovery</div>
+      <div class="desc">Call phase. Sales + Ops collaborate. Tracking lives in GitHub for shared visibility.</div>
+    </div>
+    <div class="lifecycle-card">
+      <div class="label">MILESTONE 2</div>
+      <div class="name">Build</div>
+      <div class="desc">Ops + Product. Starts at Closed Won. Implementation, onboarding, launch.</div>
+    </div>
+    <div class="lifecycle-card">
+      <div class="label">MILESTONE 3</div>
+      <div class="name">Live</div>
+      <div class="desc">Primarily Product, with some Ops. Optimization, growth, renewal.</div>
+    </div>
+  </div>
+  <p class="lifecycle-note">Closed Lost, Recycled – Qualified, and Expired opportunities can re-enter the lifecycle as new leads.</p>
+
+  <!-- ============ SECTION 2: SALES PIPELINE ============ -->
+  <h2 id="section-02"><span class="num">02</span>Sales Pipeline — Stages</h2>
+  <p class="lead">The Sales Pipeline is how Sales tracks an opportunity inside the broader PxT lifecycle — with its own stages and its own "CLOSED" designation. Stages are grouped into three sales-side phases: NEW, DISCOVERY, and CLOSED.</p>
+
+  <div class="callout">
+    <div class="tag">Quick orientation</div>
+    Two models overlap here: the <strong>PxT Lifecycle</strong> (above) tracks the whole business; the <strong>Sales Pipeline</strong> (below) tracks the sales motion. A deal can be "Closed Won" from Sales' view while PxT as a whole has just entered BUILD. Use lifecycle names cross-functionally; use sales stages inside the funnel.
+  </div>
+
+  <!-- ============ NEW PHASE ============ -->
+  <div class="phase">New <span class="sub">— pre-call, before we're in the room</span></div>
+
+  <article class="stage">
+    <div class="stage-head">
+      <h3 class="stage-name">Lead</h3>
+      <span class="stage-driver">Sales</span>
+    </div>
+    <div class="stage-row"><div class="stage-label">What it is</div><div class="stage-value">A new prospect has been identified — either organically or as an inbound expressing interest. No outreach yet. We've flagged them as a potential watering hole.</div></div>
+    <div class="stage-row"><div class="stage-label">Activities</div><div class="stage-value">Initial research, ICP fit assessment, watering-hole identification.</div></div>
+    <div class="stage-row"><div class="stage-label">Exit criteria</div><div class="stage-value">We've determined the org is the correct ICP and worth a conversation. <strong>→ Qualified</strong></div></div>
+  </article>
+
+  <article class="stage">
+    <div class="stage-head">
+      <h3 class="stage-name">Qualified</h3>
+      <span class="stage-driver">Sales</span>
+    </div>
+    <div class="stage-row"><div class="stage-label">What it is</div><div class="stage-value">ICP fit confirmed. The org is worth pursuing.</div></div>
+    <div class="stage-row"><div class="stage-label">Activities</div><div class="stage-value">Initial outreach, identifying the right contacts, opening a conversation.</div></div>
+    <div class="stage-row"><div class="stage-label">Exit criteria</div><div class="stage-value">Contact has been made; we're working toward a first call. <strong>→ Working</strong></div></div>
+  </article>
+
+  <article class="stage">
+    <div class="stage-head">
+      <h3 class="stage-name">Working</h3>
+      <span class="stage-driver">Sales</span>
+    </div>
+    <div class="stage-row"><div class="stage-label">What it is</div><div class="stage-value">Contact made. We're gauging interest and "selling the next step" (the pitch call) over email.</div></div>
+    <div class="stage-row"><div class="stage-label">Activities</div><div class="stage-value">Email exchange, qualification, scheduling, pre-call info gathering.</div></div>
+    <div class="stage-row"><div class="stage-label">Exit criteria</div><div class="stage-value">A pitch call is on the books. <strong>→ Pitch (entering DISCOVERY)</strong></div></div>
+  </article>
+
+  <!-- ============ DISCOVERY PHASE ============ -->
+  <div class="phase">Discovery <span class="sub">— call phase, Sales + Ops collaborate</span></div>
+
+  <div class="callout">
+    <div class="tag">Trigger on entering DISCOVERY</div>
+    <strong>Create a GitHub MD file for this prospect</strong> using the [TBD app]<span class="tbd">TBD</span>. From this point on, the org's information lives team-wide and is visible/updateable for Sales, Ops, and Product at all times.
+  </div>
+
+  <article class="stage">
+    <div class="stage-head">
+      <h3 class="stage-name">Pitch</h3>
+      <span class="stage-driver">Sales-led</span>
+    </div>
+    <div class="stage-row"><div class="stage-label">What it is</div><div class="stage-value">First call with the prospect. Broad-strokes pitch of PxT to build interest in their need for the product.</div></div>
+    <div class="stage-row"><div class="stage-label">Activities</div><div class="stage-value">PxT overview, surface the prospect's need, establish <strong>BANT</strong> (Budget, Authority, Need, Timeline), sell the next step (the Exploration call).</div></div>
+    <div class="stage-row"><div class="stage-label">Exit criteria</div><div class="stage-value">The pitch call has ended. <strong>→ Exploration</strong></div></div>
+  </article>
+
+  <article class="stage">
+    <div class="stage-head">
+      <h3 class="stage-name">Exploration</h3>
+      <span class="stage-driver">Ops-led, Sales spice</span>
+    </div>
+    <div class="stage-row"><div class="stage-label">What it is</div><div class="stage-value">The "discovery" call (renamed to avoid colliding with the DISCOVERY phase). Ops is looped in to surface the org's technical needs.</div></div>
+    <div class="stage-row"><div class="stage-label">Activities</div><div class="stage-value">Information gathering on technical and operational requirements; light selling on capabilities we're confident the platform can handle.</div></div>
+    <div class="stage-row"><div class="stage-label">Exit criteria</div><div class="stage-value">The exploration call has ended. <strong>→ Demo</strong></div></div>
+  </article>
+
+  <article class="stage">
+    <div class="stage-head">
+      <h3 class="stage-name">Demo</h3>
+      <span class="stage-driver">Sales + Ops</span>
+    </div>
+    <div class="stage-row"><div class="stage-label">What it is</div><div class="stage-value">Final prospect-facing call (not always required). We come back having figured out how to solve their needs and whether we can work with them technically.</div></div>
+    <div class="stage-row"><div class="stage-label">Activities</div><div class="stage-value">Tailored demo against the prospect's needs, selling the dream, leaning into closing the account.</div></div>
+    <div class="stage-row"><div class="stage-label">Exit criteria</div><div class="stage-value">The demo call is over. <strong>→ Go/No-Go</strong></div></div>
+  </article>
+
+  <article class="stage">
+    <div class="stage-head">
+      <h3 class="stage-name">Go/No-Go</h3>
+      <span class="stage-driver">Internal · Sales Ops Coordinator</span>
+    </div>
+    <div class="stage-row"><div class="stage-label">What it is</div><div class="stage-value">Internal-only stage. Can we serve this client by the time they need to go live? Product + Ops weigh in.</div></div>
+    <div class="stage-row"><div class="stage-label">Triggers</div><div class="stage-value">
+      <ul class="triggers">
+        <li>Notification fires to the Sales Ops Coordinator.</li>
+        <li>Sales Ops Coordinator runs the app that posts a notification in <strong>#pxt</strong> Slack, tagging stakeholders with the info needed to decide.</li>
+        <li>A new Slack channel is launched (the "PxT ready for lift off" trigger).</li>
+        <li>Onboarding documentation work begins.</li>
+      </ul>
+    </div></div>
+    <div class="stage-row"><div class="stage-label">Exit criteria</div><div class="stage-value">Go/no-go decision is reached over Slack. <strong>Go → Negotiation. No-go → Closed Lost.</strong></div></div>
+  </article>
+
+  <article class="stage">
+    <div class="stage-head">
+      <h3 class="stage-name">Negotiation</h3>
+      <span class="stage-driver">Sales-led</span>
+    </div>
+    <div class="stage-row"><div class="stage-label">What it is</div><div class="stage-value">Terms, pricing, and contract back-and-forth. Some Build work may begin in parallel, but Sales' focus is getting signature.</div></div>
+    <div class="stage-row"><div class="stage-label">Activities</div><div class="stage-value">Contract negotiation, pricing, terms, redlines, signature push.</div></div>
+    <div class="stage-row"><div class="stage-label">Exit criteria</div><div class="stage-value">Contract signed <strong>(→ Closed Won)</strong> or talks collapse <strong>(→ Closed Lost)</strong>.</div></div>
+  </article>
+
+  <!-- ============ CLOSED PHASE ============ -->
+  <div class="phase closed">Closed <span class="sub">— sales-side designation at the Discovery → Build boundary</span></div>
+
+  <div class="callout">
+    <div class="tag">A note on "CLOSED"</div>
+    CLOSED is how Sales marks the Discovery → Build boundary. From the broader PxT perspective, a Closed Won opp has entered <strong>BUILD</strong>, but only Closed Won progresses there — the other CLOSED outcomes are off-ramps or re-entry points.
+  </div>
+
+  <article class="stage">
+    <div class="stage-head">
+      <h3 class="stage-name">Closed Won</h3>
+      <span class="stage-driver">Handoff → Ops / Product</span>
+    </div>
+    <div class="stage-row"><div class="stage-label">What it is</div><div class="stage-value">Contract signed. The opportunity is officially handed off to Ops + Product to build toward go-live.</div></div>
+    <div class="stage-row"><div class="stage-label">Activities</div><div class="stage-value">Handoff to Ops/Product. From this point the PxT lifecycle is in <strong>BUILD</strong>.</div></div>
+    <div class="stage-row"><div class="stage-label">Exit criteria</div><div class="stage-value">Sales' work on this opp is complete; ownership moves to Ops/Product. Sales stays available for context as needed.</div></div>
+  </article>
+
+  <article class="stage">
+    <div class="stage-head">
+      <h3 class="stage-name">Closed Lost</h3>
+      <span class="stage-driver">Sales</span>
+    </div>
+    <div class="stage-row"><div class="stage-label">What it is</div><div class="stage-value">The prospect has decided not to move forward with PxT.</div></div>
+    <div class="stage-row"><div class="stage-label">Triggers</div><div class="stage-value">A Closed Lost post-mortem <span class="tbd">TBD</span> kicks off to track <em>why</em> we're losing deals and how to avoid it next time.</div></div>
+    <div class="stage-row"><div class="stage-label">Exit criteria</div><div class="stage-value">Prospect has formally told us they're not moving forward at this time. Post-mortem determines a recycle date.</div></div>
+  </article>
+
+  <article class="stage">
+    <div class="stage-head">
+      <h3 class="stage-name">Recycled – Qualified</h3>
+      <span class="stage-driver">Sales</span>
+    </div>
+    <div class="stage-row"><div class="stage-label">What it is</div><div class="stage-value">A previously Closed Lost prospect we want to re-engage because timing may now be right.</div></div>
+    <div class="stage-row"><div class="stage-label">When orgs enter</div><div class="stage-value">One year after Closed Lost, <strong>or</strong> at a predetermined date set by the Closed Lost post-mortem.</div></div>
+    <div class="stage-row"><div class="stage-label">Exit criteria</div><div class="stage-value">We've made contact again. <strong>→ Working</strong></div></div>
+  </article>
+
+  <article class="stage">
+    <div class="stage-head">
+      <h3 class="stage-name">Expired</h3>
+      <span class="stage-driver">Tracking only</span>
+    </div>
+    <div class="stage-row"><div class="stage-label">What it is</div><div class="stage-value">A prior PxT customer whose engagement has ended — either they didn't renew or their show wrapped and there's no further opportunity.</div></div>
+    <div class="stage-row"><div class="stage-label">Exit criteria</div><div class="stage-value">N/A — terminal unless a new opportunity arises, in which case the org re-enters as a <strong>Lead</strong>.</div></div>
+  </article>
+
+  <!-- ============ QUICK REFERENCE ============ -->
+  <h2 id="section-03"><span class="num">03</span>Quick reference: stage exit criteria</h2>
+  <table class="quickref">
+    <thead>
+      <tr><th>Stage</th><th>Moves out when…</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Lead</td><td>Confirmed ICP, worth a conversation</td></tr>
+      <tr><td>Qualified</td><td>Contact made, working toward a first call</td></tr>
+      <tr><td>Working</td><td>Pitch call on the books</td></tr>
+      <tr><td>Pitch</td><td>Pitch call ended</td></tr>
+      <tr><td>Exploration</td><td>Exploration call ended</td></tr>
+      <tr><td>Demo</td><td>Demo call ended</td></tr>
+      <tr><td>Go/No-Go</td><td>Go/no-go decision reached in Slack</td></tr>
+      <tr><td>Negotiation</td><td>Contract signed (→ Closed Won) or deal dies (→ Closed Lost)</td></tr>
+      <tr><td>Closed Won</td><td>Signed; opp handed to Ops/Product → BUILD</td></tr>
+      <tr><td>Closed Lost</td><td>Prospect formally declined; post-mortem schedules recycle</td></tr>
+      <tr><td>Recycled – Qualified</td><td>Contact re-established → Working</td></tr>
+      <tr><td>Expired</td><td>N/A — terminal unless re-entering as a new Lead</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ============ SECTION 4: BOARD FIELDS ============ -->
+  <h2 id="section-04"><span class="num">04</span>Monday Board — Field reference</h2>
+  <p class="lead">Every active opportunity lives on the <a href="https://todaytix.monday.com/boards/18408618273" target="_blank" rel="noopener" style="color:var(--ttg-red);font-weight:600;text-decoration:none;border-bottom:1px solid var(--ttg-red-soft);">PxT pipeline board</a>. These are the fields we track on each deal, what they mean, and how to fill them in.</p>
+
+  <!-- Group 01: Ownership & status -->
+  <div class="field-group">
+    <div class="field-group-head">
+      <div class="field-group-eyebrow">Group 01</div>
+      <h3 class="field-group-name">Ownership &amp; status</h3>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Owner</div>
+      <div class="field-def">Current Sales owner — the person driving scheduling and selling for this opportunity.</div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Pipeline stage</div>
+      <div class="field-def">The org's current position in the sales pipeline. Values match the stages in Section 02: Lead, Qualified, Working, Pitch, Exploration, Demo, Go/No-Go, Negotiation, Closed Won, Closed Lost, Recycled – Qualified, Expired.</div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Mari?</div>
+      <div class="field-def">Is this a Mari prospect? Yes / No.</div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Product type</div>
+      <div class="field-def">Which PxT product the prospect would use. For Mari prospects, the three integration tiers run from lightest to deepest: Guided → Connected → Powered By.
+        <dl class="field-values">
+          <dt>Full primary</dt>
+          <dd>Full PxT box office — we are the primary ticketer.</dd>
+          <dt>White label</dt>
+          <dd>We sit atop their current primary and function as a white-label checkout.</dd>
+          <dt>Mari: Guided</dt>
+          <dd>Lightest tier. The event keeps their existing ticketing and payment provider — we don't touch checkout or inventory. Our team acts as a hands-on commercial advisor (agency), sharing technical expertise across ticketing &amp; software, martech &amp; data, privacy &amp; yield, and AI &amp; future-proofing.</dd>
+          <dt>Mari: Connected</dt>
+          <dd>Middle tier. The event keeps their ticketing provider, but inventory flows through the Mari Inventory API and checkout flows through the Mari Checkout. Unlocks unified inventory, first-party data, ancillary revenue, and access to the Mari marketplace and partner channels.</dd>
+          <dt>Mari: Powered By</dt>
+          <dd>Deepest tier. Full Mari platform — every transaction (ticketing, payments, inventory, checkout) flows through one stack. Unlocks complete data &amp; commercial control, FinTech revenue, bespoke hospitality / VIP experiences, and AI-first event commerce.</dd>
+        </dl>
+        <p style="font-size:13px;color:var(--ink-muted);margin:10px 0 0;font-style:italic;">Source: <a href="https://docs.google.com/presentation/d/1RnHNULniii1Qw9M5Usk9h3zbhkHf15CInKNWx8k6004/edit" target="_blank" rel="noopener" style="color:var(--ink-muted);">Mari eCommerce Integration Roadmap</a></p>
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Deal length</div>
+      <div class="field-def">Shape of the engagement.
+        <dl class="field-values">
+          <dt>One show</dt>
+          <dd>A show with a predetermined close date, unlikely to extend at all or beyond a short period.</dd>
+          <dt>Open ended</dt>
+          <dd>A show that has an opening date but no determined closing date.</dd>
+          <dt>Institution venue</dt>
+          <dd>A prospect using PxT for their whole org across multiple shows in their season.</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+
+  <!-- Group 02: Market & context -->
+  <div class="field-group">
+    <div class="field-group-head">
+      <div class="field-group-eyebrow">Group 02</div>
+      <h3 class="field-group-name">Market &amp; context</h3>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Location</div>
+      <div class="field-def">The market this deal is in.</div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Current provider</div>
+      <div class="field-def">Who we'd be taking business from — the prospect's existing ticketing / box office provider.</div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Pain points / core opportunity</div>
+      <div class="field-def">Why this prospect is a good fit for PxT and what concern we're helping them solve. Populated by Claude based on what we hear on calls.</div>
+    </div>
+  </div>
+
+  <!-- Group 03: Contacts & timeline -->
+  <div class="field-group">
+    <div class="field-group-head">
+      <div class="field-group-eyebrow">Group 03</div>
+      <h3 class="field-group-name">Contacts &amp; timeline</h3>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Contacts</div>
+      <div class="field-def">Points of contact at the prospect org. Click into a contact to open our contact board, where each contact's name, title, and other details live.</div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Close date</div>
+      <div class="field-def">A loose target date based on the urgency of the prospect and when their next live show begins.</div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Next steps</div>
+      <div class="field-def">What we're doing next on this deal.</div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Next steps date</div>
+      <div class="field-def">When the next step is happening.</div>
+    </div>
+  </div>
+
+  <!-- Group 04: Deal economics -->
+  <div class="field-group">
+    <div class="field-group-head">
+      <div class="field-group-eyebrow">Group 04</div>
+      <h3 class="field-group-name">Deal economics</h3>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Est. tickets</div>
+      <div class="field-def">How many tickets the prospect anticipates selling — over a year, or over the course of their show if they're a one-show joe.</div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Est. GMV</div>
+      <div class="field-def">How much money the prospect will move over the same period as Est. tickets.</div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">% GMV fee</div>
+      <div class="field-def">The percentage we're charging on GMV to use PxT.</div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Per ticket fee</div>
+      <div class="field-def">The flat per-ticket fee we're charging to use PxT.</div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Deal value</div>
+      <div class="field-def"># of tickets over an event or a year × 4%. <span class="tbd">Subject to change</span> current calculation.</div>
+    </div>
+  </div>
+
+  <!-- Group 05: Records & history -->
+  <div class="field-group">
+    <div class="field-group-head">
+      <div class="field-group-eyebrow">Group 05</div>
+      <h3 class="field-group-name">Records &amp; history</h3>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Documents / proposals</div>
+      <div class="field-def">Any documents we've created or used during the selling process.</div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Call history</div>
+      <div class="field-def">Updated after every logged call with the pertinent information on what happened on the call.</div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Closed lost reason</div>
+      <div class="field-def">If an account is Closed Lost, a short note here on why we lost the deal.</div>
+    </div>
+  </div>
+
+  <!-- Subitems convention -->
+  <div class="callout">
+    <div class="tag">Subitems</div>
+    Each item's <strong>subitems</strong> hold product feature requests tied to that prospect — listed with the linked GitHub issue (if one exists) and a description of the feature where we have one.
+  </div>
+
+  <!-- ============ SECTION 5: MEETING INTELLIGENCE ============ -->
+  <h2 id="section-05"><span class="num">05</span>PxT Meeting Intelligence app</h2>
+  <p class="lead">A post-call workflow that takes a transcript or Google Doc link and runs the full "after the call" checklist in one pass — call brief, monday updates, feature matching, Slack summary, contact records. The goal: nothing falls through the cracks, and the board reflects what just happened.</p>
+
+  <div class="callout">
+    <div class="tag">How to run it</div>
+    After any logged call, share the call transcript or Google Doc link and say <strong>"run the app"</strong>. All 7 steps below execute in order without further prompting.
+  </div>
+
+  <article class="stage">
+    <div class="stage-head">
+      <h3 class="stage-name">1 · Call brief</h3>
+      <span class="stage-driver">Display</span>
+    </div>
+    <div class="stage-row"><div class="stage-label">Output</div><div class="stage-value">A structured widget summarizing the call: TL;DR (2–3 sentences), attendees, key decisions, action items with owners, risks, and opportunities.</div></div>
+  </article>
+
+  <article class="stage">
+    <div class="stage-head">
+      <h3 class="stage-name">2 · Call History updated</h3>
+      <span class="stage-driver">Auto-write</span>
+    </div>
+    <div class="stage-row"><div class="stage-label">Output</div><div class="stage-value">Prepends a new entry to the deal's <strong>Call History</strong> doc on monday. This is the <em>only</em> step that writes to monday automatically — no approval needed.</div></div>
+    <div class="stage-row"><div class="stage-label">Entry format</div><div class="stage-value">Date · Call type · Duration, then Attendees, TL;DR, Decisions, Actions, Risks, Opportunities. Most recent entry sits at the top so the latest context is always visible first.</div></div>
+  </article>
+
+  <article class="stage">
+    <div class="stage-head">
+      <h3 class="stage-name">3 · Monday field recommendations</h3>
+      <span class="stage-driver">Editable · You push</span>
+    </div>
+    <div class="stage-row"><div class="stage-label">Output</div><div class="stage-value">An editable widget surfacing suggested updates to: Pipeline Stage, Deal Length, Location, Close Date, Next Steps Date, Current Provider, Pain Points / Core Opportunity, Product Feature Requirements, Next Steps, Deal Value.</div></div>
+    <div class="stage-row"><div class="stage-label">Your action</div><div class="stage-value">Nothing is written to monday until you click <strong>"Push my edits to monday ↗"</strong> on the widget. Edit any values inline first, then push.</div></div>
+  </article>
+
+  <article class="stage">
+    <div class="stage-head">
+      <h3 class="stage-name">4 · Feature request matching</h3>
+      <span class="stage-driver">Display</span>
+    </div>
+    <div class="stage-row"><div class="stage-label">Output</div><div class="stage-value">Pulls the PxT feature list from GitHub, then for each feature request mentioned on the call:
+      <dl class="field-values">
+        <dt>Exact / Likely / Possible</dt>
+        <dd>Matched against an existing feature; surfaced with its linked GitHub issue, description, and any deadline.</dd>
+        <dt>Not yet tracked</dt>
+        <dd>Flagged as free text — no existing issue covers it.</dd>
+      </dl>
+    </div></div>
+    <div class="stage-row"><div class="stage-label">Hand-off</div><div class="stage-value">Matched issues feed back into the <strong>Product Feature Requirements</strong> field in Step 3 — pre-populated as <code>#13979 — Bundles</code> style links rather than free text. Unmatched items stay as free text with a note that they're untracked.</div></div>
+  </article>
+
+  <article class="stage">
+    <div class="stage-head">
+      <h3 class="stage-name">5 · Slack meeting summary</h3>
+      <span class="stage-driver">Sent to your DM</span>
+    </div>
+    <div class="stage-row"><div class="stage-label">Output</div><div class="stage-value">A formatted Slack message: meeting name, account (hyperlinked to the monday item), attendees, 1-sentence overview, product feature requests (with GitHub links when matched), action items with owners, and next steps with target date.</div></div>
+    <div class="stage-row"><div class="stage-label">Your action</div><div class="stage-value">The summary lands in <strong>your DM</strong>, not directly in <strong>#pxt</strong>. Review it, then copy/paste into #pxt yourself. The DM link is returned so you can find it quickly.</div></div>
+  </article>
+
+  <article class="stage">
+    <div class="stage-head">
+      <h3 class="stage-name">6 · Contact records</h3>
+      <span class="stage-driver">Auto-create (when applicable)</span>
+    </div>
+    <div class="stage-row"><div class="stage-label">Output</div><div class="stage-value">Searches the <strong>Contacts board</strong> first to avoid duplicates, then creates new contact records (name, job title, email, notes) for any new contacts. Linked to the deal both directions — deal ↔ contact.</div></div>
+    <div class="stage-row"><div class="stage-label">When it runs</div><div class="stage-value">Only for new deals or new contacts on existing deals. Existing contacts are not modified.</div></div>
+  </article>
+
+  <article class="stage">
+    <div class="stage-head">
+      <h3 class="stage-name">7 · Completion recap</h3>
+      <span class="stage-driver">Display</span>
+    </div>
+    <div class="stage-row"><div class="stage-label">Output</div><div class="stage-value">A checklist confirming each step ran — with links to the Call History doc and Slack DM — and a list of anything needing manual attention.</div></div>
+  </article>
+
+  <div class="callout">
+    <div class="tag">Auto vs. you-driven, at a glance</div>
+    <strong>Runs automatically:</strong> Call History doc (Step 2), contact records (Step 6).<br>
+    <strong>Needs you to act:</strong> Pushing field updates to monday (Step 3), copying the Slack summary into #pxt (Step 5).
+  </div>
+
+  <!-- ============ SECTION 6: DAILY DIGEST ============ -->
+  <h2 id="section-06"><span class="num">06</span>PxT Daily Digest</h2>
+  <p class="lead">A daily roundup of PxT activity — Slack, Gmail, and pipeline movement — delivered as a Gmail draft ready to review and send, plus a widget recommending pipeline updates. Run it by saying <strong>"run the daily digest."</strong> Defaults to yesterday; on Mondays it covers Fri–Sun.</p>
+
+  <div class="callout">
+    <div class="tag">Who gets it</div>
+    <strong>To:</strong> Cara &nbsp;·&nbsp; <strong>CC:</strong> Park, Tracy, Tom, Megan, pxt-ticketing@todaytixgroup.com. Always created as a Gmail <strong>draft</strong> — you review, prune anything off-topic, then send.
+  </div>
+
+  <div class="callout">
+    <div class="tag">Why it matters</div>
+    The digest is the team's daily snapshot of what moved across every PxT channel and inbox — no one has to scan it all themselves. It also keeps the pipeline board honest: the recommendations widget surfaces new orgs, stage changes, duplicates, and stale deals so the board stays a reliable source of truth instead of drifting out of date.
+  </div>
+
+  <!-- ============ SECTION 7: ICP ============ -->
+  <h2 id="section-07"><span class="num">07</span>Ideal Customer Profile</h2>
+  <p class="lead">Four ICP designations covering everyone we sell to. Theatre, Sports, and GA Events are <strong>sector designations</strong> — what kind of org the prospect is. MARI is a <strong>strategic relationship</strong> that spans sectors: a MARI prospect is also a Theatre, Sports, or GA Events org, but sold and serviced through the MARI partnership rather than directly.</p>
+
+  <div class="callout">
+    <div class="tag">First draft</div>
+    Built from a survey of #pxt Slack channels and the current pipeline. It captures the patterns visible today — sharpen as the motion matures and we learn which signals are most predictive of a closed deal.
+  </div>
+
+  <!-- ICP 01: Theatre -->
+  <div class="field-group">
+    <div class="field-group-head">
+      <div class="field-group-eyebrow">ICP 01 · Sector</div>
+      <h3 class="field-group-name">Theatre</h3>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Who they are</div>
+      <div class="field-def">Off-Broadway productions, regional and institutional theatres, Broadway producers, single-show producers. The core of our heritage market via the TodayTix marketplace.</div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Typical tech</div>
+      <div class="field-def">Most have an existing primary (Spektrix is common). We usually layer on as <strong>White Label</strong> rather than replace.</div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Deal shape</div>
+      <div class="field-def">Single show, season, or institutional partnership. Often paired with paid digital marketing through ArtHouse. Commission structure tends to be an inside commission on tickets sold (e.g. 15% inside).</div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Why we win</div>
+      <div class="field-def">TodayTix marketplace reach, audience match, white-label checkout that doesn't disrupt their existing box office operations. Marketing partnership through ArtHouse extends the value.</div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Pipeline examples</div>
+      <div class="field-def">Atlantic Theater Company, Theatre Washington, Riverside Studios, Kenrex / Lortel, Arts at Marble Arch, Cyrano, A View from the Bridge, Mousetrap, Grease.</div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">ICP signals</div>
+      <div class="field-def">Theatre org with a show, season, or institutional partnership; willing to keep their primary; looking for marketing or audience lift rather than a full system replacement.</div>
+    </div>
+  </div>
+
+  <!-- ICP 02: Sports -->
+  <div class="field-group">
+    <div class="field-group-head">
+      <div class="field-group-eyebrow">ICP 02 · Sector</div>
+      <h3 class="field-group-name">Sports</h3>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Who they are</div>
+      <div class="field-def">Large sports events with stadium or arena venues — pro leagues, premier tournaments, major rights holders.</div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Typical tech</div>
+      <div class="field-def">Heavy contractual lock-in on payment processors, identity verification, and seating chart providers (Onebox, Ticketmaster, Redsys, Veridas, MMC). Replacing a primary often requires multi-vendor coordination across 2–4 months minimum.</div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Deal shape</div>
+      <div class="field-def">Annual events with multi-year potential. Big GMV per deal. Long sales and build cycles.</div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Why we win</div>
+      <div class="field-def">International audience reach, marketing activation, marketplace exposure, unified data — strongest when the partner is frustrated with their current incumbent's growth ceiling.</div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Pipeline examples</div>
+      <div class="field-def">Madrid Open (active, MARI), Miami Open (Connected), Atlético Madrid (paused on integration complexity).</div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">ICP signals</div>
+      <div class="field-def">Annual sports event with international ticket demand, frustration with current incumbent's marketing capabilities, willingness to absorb multi-vendor integration timelines. <strong>Watch for hard contractual constraints</strong> (locked-in PSP, identity verification, exclusive seating-chart vendors) that can stall or kill builds.</div>
+    </div>
+  </div>
+
+  <!-- ICP 03: GA Events -->
+  <div class="field-group">
+    <div class="field-group-head">
+      <div class="field-group-eyebrow">ICP 03 · Sector</div>
+      <h3 class="field-group-name">GA Events</h3>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Who they are</div>
+      <div class="field-def">General admission events — festivals, fairs, outdoor experiences, food &amp; drink festivals, art fairs, seasonal experiences.</div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Typical tech</div>
+      <div class="field-def">Mixed — often less mature than theatre or sports. More willing to fully migrate to a new primary system, especially when their current provider's contract is up or wasn't doing enough.</div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Deal shape</div>
+      <div class="field-def">Annual or seasonal events, sometimes one-show. Often paired with <strong>Full Primary</strong> product type rather than White Label. F&amp;B add-ons, community partner programs, and ancillary revenue features matter.</div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Why we win</div>
+      <div class="field-def">Full Primary capability + TodayTix audience + ancillary revenue (F&amp;B, merch, community partner links). Less institutional inertia than larger venues, more openness to switching. ArtHouse marketing often layered on top.</div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Pipeline examples</div>
+      <div class="field-def">Little Island, Taste London (also MARI), Big Feastival (MARI), Frieze (MARI), Hampton Court (MARI), Winter Wonderland (MARI).</div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">ICP signals</div>
+      <div class="field-def">GA-only event (no assigned seating), annual or seasonal cadence with growth ambitions, current provider isn't doing enough on marketing or data, ancillary-revenue upside (F&amp;B, merch, add-ons), contract window opening with their incumbent.</div>
+    </div>
+  </div>
+
+  <!-- ICP 04: MARI -->
+  <div class="field-group">
+    <div class="field-group-head">
+      <div class="field-group-eyebrow">ICP 04 · Cross-sector relationship</div>
+      <h3 class="field-group-name">MARI</h3>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Who they are</div>
+      <div class="field-def">Events in the MARI portfolio. MARI is a <strong>strategic relationship</strong> that spans sectors — a MARI prospect is also a Theatre, Sports, or GA Events org, but sold and serviced through the MARI partnership rather than directly with the event.</div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Typical tech</div>
+      <div class="field-def">Determined by integration tier (see Section 04, Product type).
+        <dl class="field-values">
+          <dt>Guided</dt>
+          <dd>Event keeps their existing stack; we advise.</dd>
+          <dt>Connected</dt>
+          <dd>Event keeps their primary; inventory and checkout flow through MARI.</dd>
+          <dt>Powered By</dt>
+          <dd>Full MARI platform end-to-end.</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Deal shape</div>
+      <div class="field-def">Negotiated at the MARI partnership level. Tier determined by the event's on-sale timeline and integration complexity. Multi-year portfolio play, not one-deal-at-a-time.</div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Why we win</div>
+      <div class="field-def">The MARI relationship itself — a single point of commerce across the portfolio unlocks AI-powered consumer experiences, unified inventory, and 1P data nothing at the individual-event level can match.</div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">Pipeline examples</div>
+      <div class="field-def">Frieze, Madrid Open, Big Feastival, Hampton Court, Windsor Illuminated, Taste London, Taste Paris, Electric Summer, Melbourne Flower Show, D&amp;G Miami, Winter Wonderland, Tennis Rivals.</div>
+    </div>
+    <div class="field-row">
+      <div class="field-name">ICP signals</div>
+      <div class="field-def">MARI confirms the event is in their portfolio. Decision-making routes through MARI commercial (not the event directly). The <strong>Mari?</strong> field on the board = Yes.</div>
+    </div>
+  </div>
+
+  <!-- ============ FUTURE SECTIONS ============ -->
+  <div class="future">
+    <h3>Coming in future passes</h3>
+    <p>Parking lot for sections to layer in as we keep building. Not committed, just placeholders so we know where things will live.</p>
+    <ul>
+      <li>BANT framework — how we use it on Pitch and Exploration calls</li>
+      <li>Call playbooks (Pitch / Exploration / Demo) — prep, agenda, attendees, what good looks like</li>
+      <li>Objection handling</li>
+      <li>Closed Lost post-mortem template</li>
+      <li>Handoff checklists (Sales → Ops at Closed Won)</li>
+      <li>Tooling — GitHub MD app, #pxt Slack triggers, "ready for lift off" channel creation</li>
+      <li>Glossary</li>
+    </ul>
+  </div>
+
+</div>
+</body>
+</html>
